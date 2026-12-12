@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio – BTS SIO SISR</title>
+<meta name="claude:search" content="Portfolio d’un étudiant en BTS SIO option SISR organisé en plusieurs pages : accueil, projets avec une page de détail par projet, épreuve E5, épreuve E6 et veille technologique. Les boutons ouvrent chaque page avec une transition douce. Style sobre bleu marine, thème clair et sombre.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6F9;--panel:#FFFFFF;--ink:#0B2545;--muted:#556277;--line:#D6DCE5;--accent:#2457C5;--soft:#E3ECFB;--on:#fff;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --serif:"Source Serif 4",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1626;--panel:#13213A;--ink:#E8EEF7;--muted:#9FB0C7;--line:#263754;--accent:#7FA8F5;--soft:#1B2E52;--on:#0C1626;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1626;--panel:#13213A;--ink:#E8EEF7;--muted:#9FB0C7;--line:#263754;--accent:#7FA8F5;--soft:#1B2E52;--on:#0C1626;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(.97rem,.93rem + .2vw,1.06rem)/1.65 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.layout{width:min(1160px,100% - 2.5rem);margin-inline:auto;display:grid;grid-template-columns:290px 1fr;gap:clamp(2rem,5vw,5rem);padding-block:clamp(1.5rem,5vw,4rem)}
+aside{position:sticky;top:calc(2rem + env(safe-area-inset-top,0px));align-self:start}
+.avatar{width:80px;height:80px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;font:600 1.7rem var(--serif);margin-bottom:1.1rem}
+aside h1{font:600 clamp(1.6rem,1.3rem + 1.2vw,2.1rem)/1.15 var(--serif);margin:0 0 .35rem}
+.role{color:var(--muted);margin:0 0 1.5rem}
+.toc{display:grid;gap:.15rem;margin-bottom:1.75rem}
+.toc a{text-decoration:none;color:var(--muted);padding:.4rem 0 .4rem 1rem;border-left:2px solid var(--line);font-weight:500;transition:color .25s,border-color .25s,padding .25s}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--accent);border-color:var(--accent);padding-left:1.25rem}
+.quick{display:grid;gap:.5rem;font-size:.95rem}
+.quick a{color:var(--accent);text-decoration:none;font-weight:600}
+.quick a:hover{text-decoration:underline}
+.page{display:none}
+.page.on{display:block;animation:enter .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h2{font:600 clamp(1.5rem,1.2rem + 1.2vw,2rem)/1.2 var(--serif);margin:0 0 1.25rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+h3.s{font:600 1.15rem var(--serif);margin:2.25rem 0 1rem}
+.intro{font:500 clamp(1.25rem,1rem + 1.2vw,1.7rem)/1.4 var(--serif);margin:0 0 1rem;max-width:34em}
+p{margin:0 0 1rem;max-width:62ch}
+.muted{color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--on);padding:.75rem 1.4rem;border-radius:8px;text-decoration:none;font-weight:600;transition:transform .25s,filter .25s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent);margin-left:.5rem}
+.back{display:inline-block;color:var(--accent);text-decoration:none;font-weight:600;margin-bottom:1.25rem}
+.back:hover{text-decoration:underline}
+.go{display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:.75rem;text-decoration:none;transition:border-color .25s,transform .25s,box-shadow .25s}
+.go:hover{border-color:var(--accent);transform:translateX(6px);box-shadow:0 6px 18px rgba(11,37,69,.08)}
+.go b{font:600 1.1rem var(--serif)}
+.go small{grid-column:1;color:var(--muted)}
+.go::after{content:"→";grid-row:1/3;grid-column:2;color:var(--accent);font-size:1.4rem;transition:transform .25s}
+.go:hover::after{transform:translateX(4px)}
+.go.static{pointer-events:none}.go.static::after{content:""}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chips span{background:var(--soft);color:var(--accent);border-radius:999px;padding:.2rem .75rem;font-size:.88rem;font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1.5rem 0 2rem}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem}
+.fact b{display:block;font-weight:600}
+.fact span{color:var(--muted);font-size:.93rem}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 1.4rem 1.5rem}
+.tl li::before{content:"";position:absolute;left:-7px;top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl b{display:block}
+.tl span{color:var(--muted);font-size:.93rem}
+.detail h4{margin:1.5rem 0 .3rem;font-size:.85rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+footer{color:var(--muted);font-size:.9rem;padding-top:2.5rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  aside{position:static}
+  .toc{display:flex;overflow-x:auto;gap:1rem;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:20;margin:0 -1.25rem 1.5rem;padding:.4rem 1.25rem;border-bottom:1px solid var(--line)}
+  .toc a{border-left:0;border-bottom:2px solid transparent;padding:.4rem 0;white-space:nowrap}
+  .toc a.on{padding-left:0;border-color:var(--accent)}
+  .btn.alt{margin:.5rem 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside>
+    <div class="avatar" aria-hidden="true">PN</div>
+    <h1>Prénom Nom</h1>
+    <p class="role">Étudiant en BTS SIO, option SISR<br>Recherche stage ou alternance</p>
+    <nav class="toc" aria-label="Pages du site">
+      <a href="#accueil" data-nav="accueil">Accueil</a>
+      <a href="#projets" data-nav="projets">Projets</a>
+      <a href="#epreuve-e5" data-nav="epreuve-e5">Épreuve E5</a>
+      <a href="#epreuve-e6" data-nav="epreuve-e6">Épreuve E6</a>
+      <a href="#veille" data-nav="veille">Veille technologique</a>
+    </nav>
+    <div class="quick">
+      <a href="mailto:ton.email@exemple.fr">ton.email@exemple.fr</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">GitHub</a>
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- PAGE : ACCUEIL -->
+    <section class="page" data-page="accueil">
+      <p class="intro">Je conçois, déploie et sécurise des infrastructures réseaux et systèmes.</p>
+      <p>Présente-toi ici en trois ou quatre phrases : ton parcours, ce qui t’a mené vers l’informatique et ce que tu recherches.</p>
+      <p><a class="btn" href="#projets">Voir mes projets</a><a class="btn alt" href="#">Télécharger mon CV</a></p>
+      <div class="facts">
+        <div class="fact"><b>Formation</b><span>BTS SIO option SISR</span></div>
+        <div class="fact"><b>Recherche</b><span>Stage ou alternance</span></div>
+        <div class="fact"><b>Domaines</b><span>Réseaux, systèmes, cybersécurité</span></div>
+      </div>
+      <h3 class="s">Explorer le site</h3>
+      <a class="go" href="#projets"><b>Mes projets</b><small>Réalisations en cours, en stage ou personnelles</small></a>
+      <a class="go" href="#epreuve-e5"><b>Épreuve E5</b><small>Situations professionnelles et fiches de synthèse</small></a>
+      <a class="go" href="#epreuve-e6"><b>Épreuve E6</b><small>Situations professionnelles et fiches de synthèse</small></a>
+      <a class="go" href="#veille"><b>Veille technologique</b><small>Mon sujet, mes sources, mes dernières lectures</small></a>
+      <h3 class="s">Diplômes et formations</h3>
+      <ul class="tl">
+        <li><b>BTS SIO option SISR</b><span>Établissement, ville · 2025 – en cours</span></li>
+        <li><b>Formation précédente</b><span>Établissement, ville · années</span></li>
+        <li><b>Expérience ou stage</b><span>Entreprise · durée</span></li>
+      </ul>
+    </section>
+
+    <!-- PAGE : PROJETS -->
+    <section class="page" data-page="projets">
+      <h2>Projets</h2>
+      <p class="muted">Clique sur un projet pour ouvrir sa page.</p>
+      <a class="go" href="#projet-1"><b>Titre du projet 1</b><small>Active Directory, GPO</small></a>
+      <a class="go" href="#projet-2"><b>Titre du projet 2</b><small>VLAN, pfSense</small></a>
+      <a class="go" href="#projet-3"><b>Titre du projet 3</b><small>Linux, supervision</small></a>
+    </section>
+
+    <!-- PAGES : DÉTAIL DES PROJETS (une page par projet, copie le bloc pour en ajouter) -->
+    <section class="page detail" data-page="projet-1" data-parent="projets">
+      <a class="back" href="#projets">← Retour aux projets</a>
+      <h2>Titre du projet 1</h2>
+      <h4>Contexte</h4><p>Cours, stage ou projet personnel, et durée.</p>
+      <h4>Objectif</h4><p>Ce que le projet devait résoudre.</p>
+      <h4>Ma mission</h4><p>Ce que tu as concrètement réalisé, étape par étape.</p>
+      <h4>Technologies</h4><div class="chips"><span>Active Directory</span><span>GPO</span></div>
+      <h4>Documents</h4><p><a class="btn alt" style="margin:0" href="#">Documentation (PDF)</a></p>
+    </section>
+    <section class="page detail" data-page="projet-2" data-parent="projets">
+      <a class="back" href="#projets">← Retour aux projets</a>
+      <h2>Titre du projet 2</h2>
+      <h4>Contexte</h4><p>Cours, stage ou projet personnel, et durée.</p>
+      <h4>Objectif</h4><p>Ce que le projet devait résoudre.</p>
+      <h4>Ma mission</h4><p>Ce que tu as concrètement réalisé, étape par étape.</p>
+      <h4>Technologies</h4><div class="chips"><span>VLAN</span><span>pfSense</span></div>
+      <h4>Documents</h4><p><a class="btn alt" style="margin:0" href="#">Documentation (PDF)</a></p>
+    </section>
+    <section class="page detail" data-page="projet-3" data-parent="projets">
+      <a class="back" href="#projets">← Retour aux projets</a>
+      <h2>Titre du projet 3</h2>
+      <h4>Contexte</h4><p>Cours, stage ou projet personnel, et durée.</p>
+      <h4>Objectif</h4><p>Ce que le projet devait résoudre.</p>
+      <h4>Ma mission</h4><p>Ce que tu as concrètement réalisé, étape par étape.</p>
+      <h4>Technologies</h4><div class="chips"><span>Linux</span><span>Supervision</span></div>
+      <h4>Documents</h4><p><a class="btn alt" style="margin:0" href="#">Documentation (PDF)</a></p>
+    </section>
+
+    <!-- PAGE : ÉPREUVE E5 -->
+    <section class="page" data-page="epreuve-e5">
+      <h2>Épreuve E5</h2>
+      <p class="muted">Mes situations professionnelles et leurs fiches de synthèse.</p>
+      <a class="go" href="#"><b>Situation 1</b><small>Contexte, mission, résultat · fiche PDF à ajouter</small></a>
+      <a class="go" href="#"><b>Situation 2</b><small>Contexte, mission, résultat · fiche PDF à ajouter</small></a>
+    </section>
+
+    <!-- PAGE : ÉPREUVE E6 -->
+    <section class="page" data-page="epreuve-e6">
+      <h2>Épreuve E6</h2>
+      <p class="muted">Mes situations professionnelles et leurs fiches de synthèse.</p>
+      <a class="go" href="#"><b>Situation 1</b><small>Contexte, mission, résultat · fiche PDF à ajouter</small></a>
+      <a class="go" href="#"><b>Situation 2</b><small>Contexte, mission, résultat · fiche PDF à ajouter</small></a>
+    </section>
+
+    <!-- PAGE : VEILLE -->
+    <section class="page" data-page="veille">
+      <h2>Veille technologique</h2>
+      <p>Présente ici ton sujet de veille et pourquoi tu l’as choisi.</p>
+      <h3 class="s">Mes sources</h3>
+      <div class="chips"><span>Source 1</span><span>Source 2</span><span>Source 3</span></div>
+      <h3 class="s">Dernières lectures</h3>
+      <a class="go" href="#"><b>Titre de l’article</b><small>Source · date</small></a>
+      <a class="go" href="#"><b>Titre de l’article</b><small>Source · date</small></a>
+      <a class="go" href="#"><b>Titre de l’article</b><small>Source · date</small></a>
+    </section>
+
+    <footer>© 2026 Prénom Nom · Portfolio BTS SIO SISR</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var pages=document.querySelectorAll(".page"),links=document.querySelectorAll(".toc a"),current=null;
+  function route(){
+    var id=decodeURIComponent(location.hash.slice(1))||"accueil",page=null;
+    pages.forEach(function(p){if(p.dataset.page===id)page=p});
+    if(!page){id="accueil";pages.forEach(function(p){if(p.dataset.page===id)page=p})}
+    pages.forEach(function(p){p.classList.toggle("on",p===page)});
+    var nav=page.dataset.parent||id;
+    links.forEach(function(a){
+      var on=a.dataset.nav===nav;
+      a.classList.toggle("on",on);
+      if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    });
+    if(current!==null)window.scrollTo({top:0,behavior:"instant"});
+    current=id;
+    document.title=(page.querySelector("h2")?page.querySelector("h2").textContent+" – ":"")+"Portfolio BTS SIO SISR";
+  }
+  window.addEventListener("hashchange",route);
+  route();
+})();
+</script>
+</body>
+</html>
