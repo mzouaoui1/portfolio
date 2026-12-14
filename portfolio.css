@@ -190,9 +190,20 @@ footer { padding-top: 2.5rem; color: var(--muted); font-size: .85rem; }
 .project-list {
   max-width: 66ch;
   margin: 0;
-  padding-left: 1.25rem;
+  padding: 0;
+  list-style: none;
 }
-.project-list li { margin-bottom: .65rem; }
+.project-list li {
+  position: relative;
+  margin-bottom: .65rem;
+  padding-left: 1.15rem;
+}
+.project-list li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
 .project-downloads {
   display: flex;
   flex-wrap: wrap;
