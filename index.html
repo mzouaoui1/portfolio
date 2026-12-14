@@ -56,6 +56,7 @@
       <h2>Projets</h2>
       <p class="muted">Projets d’infrastructure et d’administration systèmes et réseaux.</p>
       <a class="go" href="#projet-1"><b>Étude du protocole Spanning Tree</b><small>Cisco Packet Tracer · Commutation · Redondance réseau</small></a>
+      <a class="go" href="#projet-2"><b>Infrastructure réseau M2L</b><small>VLAN · DMZ · Services réseau · Cisco Packet Tracer</small></a>
     </section>
 
     <!-- FICHE PROJET : SPANNING TREE -->
@@ -93,6 +94,34 @@
         <a class="btn" href="assets/documentation-spanning-tree.pdf" target="_blank" rel="noopener">Consulter la documentation PDF</a>
         <a class="btn alt" href="assets/maquette-spanning-tree.pkt" download>Télécharger la maquette Packet Tracer</a>
       </div>
+    </section>
+
+    <!-- FICHE PROJET : INFRASTRUCTURE M2L -->
+    <section class="page detail" data-page="projet-2" data-parent="projets">
+      <a class="back" href="#projets">← Retour aux projets</a>
+      <p class="eyebrow">Réseaux · Infrastructure</p>
+      <h2>Infrastructure réseau M2L</h2>
+      <p class="intro">Maquette Packet Tracer d’un réseau organisé en zone Ligues, zone M2L et DMZ.</p>
+
+      <figure class="project-figure wide">
+        <a href="assets/m2l-maquette.png" target="_blank" rel="noopener" aria-label="Ouvrir la maquette M2L en grand format">
+          <img src="assets/m2l-maquette.png" alt="Maquette réseau M2L avec une zone Ligues, une zone M2L, une DMZ, deux routeurs et une connexion cloud" loading="lazy">
+        </a>
+        <figcaption>Vue d’ensemble de l’architecture réseau modélisée sous Cisco Packet Tracer. Cliquer sur l’image pour l’ouvrir en grand.</figcaption>
+      </figure>
+
+      <h3 class="s">Architecture représentée</h3>
+      <div class="cols">
+        <div class="box"><h4>Zone Ligues</h4><p>Postes fixes et portables reliés à des commutateurs Cisco 2960 et à un routeur dédié.</p></div>
+        <div class="box"><h4>Zone M2L</h4><p>Postes d’administration et serveurs identifiés DNS/DHCP, NAS et OCS.</p></div>
+        <div class="box"><h4>DMZ</h4><p>Un serveur FTP et un serveur Web sont placés dans une zone séparée.</p></div>
+        <div class="box"><h4>Interconnexion</h4><p>Les routeurs des zones Ligues et M2L sont reliés. Le routeur M2L est aussi connecté au cloud.</p></div>
+      </div>
+
+      <h3 class="s">Éléments visibles</h3>
+      <div class="chips"><span>Cisco Packet Tracer</span><span>Commutateurs 2960</span><span>Routeurs 2811</span><span>VLAN</span><span>DMZ</span><span>DNS/DHCP</span><span>NAS</span><span>OCS</span><span>FTP</span><span>Serveur Web</span></div>
+
+      <p class="note">Cette fiche décrit la maquette. Les objectifs du projet, les configurations réalisées et les résultats seront précisés à partir de ta documentation.</p>
     </section>
 
     <!-- PAGE : ÉPREUVE E5 -->
