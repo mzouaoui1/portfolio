@@ -54,30 +54,45 @@
     <!-- PAGE : PROJETS -->
     <section class="page" data-page="projets">
       <h2>Projets</h2>
-      <p class="muted">Quelques domaines de travail en infrastructure et administration système.</p>
-      <a class="go" href="#projet-1"><b>Administration Windows</b><small>Active Directory · GPO</small></a>
-      <a class="go" href="#projet-2"><b>Segmentation réseau</b><small>VLAN · pfSense</small></a>
-      <a class="go" href="#projet-3"><b>Supervision système</b><small>Linux · Supervision</small></a>
+      <p class="muted">Projets d’infrastructure et d’administration systèmes et réseaux.</p>
+      <a class="go" href="#projet-1"><b>Étude du protocole Spanning Tree</b><small>Cisco Packet Tracer · Commutation · Redondance réseau</small></a>
     </section>
 
-    <!-- PAGES : DÉTAIL DES PROJETS -->
+    <!-- FICHE PROJET : SPANNING TREE -->
     <section class="page detail" data-page="projet-1" data-parent="projets">
       <a class="back" href="#projets">← Retour aux projets</a>
-      <h2>Administration Windows</h2>
-      <p class="intro">Gestion centralisée d’un environnement Windows.</p>
-      <h3 class="s">Technologies</h3><div class="chips"><span>Active Directory</span><span>GPO</span></div>
-    </section>
-    <section class="page detail" data-page="projet-2" data-parent="projets">
-      <a class="back" href="#projets">← Retour aux projets</a>
-      <h2>Segmentation réseau</h2>
-      <p class="intro">Organisation d’un réseau en segments et gestion des règles de circulation.</p>
-      <h3 class="s">Technologies</h3><div class="chips"><span>VLAN</span><span>pfSense</span></div>
-    </section>
-    <section class="page detail" data-page="projet-3" data-parent="projets">
-      <a class="back" href="#projets">← Retour aux projets</a>
-      <h2>Supervision système</h2>
-      <p class="intro">Surveillance de systèmes Linux et suivi de leur disponibilité.</p>
-      <h3 class="s">Technologies</h3><div class="chips"><span>Linux</span><span>Supervision</span></div>
+      <p class="eyebrow">Réseaux · Commutation</p>
+      <h2>Étude du protocole Spanning Tree (STP)</h2>
+      <p class="intro">Conception d’une topologie réseau redondante sous Cisco Packet Tracer et observation du fonctionnement de STP.</p>
+
+      <figure class="project-figure">
+        <img src="assets/stp-maquette.png" alt="Maquette Cisco Packet Tracer avec six commutateurs reliés de façon redondante, un serveur et quatre postes clients" loading="lazy">
+        <figcaption>Topologie de l’exercice : six commutateurs, un serveur et quatre postes clients sur le réseau 192.168.1.0/24.</figcaption>
+      </figure>
+
+      <h3 class="s">Objectif</h3>
+      <p>Étudier comment STP évite les boucles de niveau 2 en bloquant certaines liaisons redondantes, puis observer la reconvergence après une panne.</p>
+
+      <h3 class="s">Travaux réalisés</h3>
+      <ul class="project-list">
+        <li>Repérer le pont racine, les ports racine et les ports bloqués avec <code>show spanning-tree</code>.</li>
+        <li>Comparer les coûts des liaisons FastEthernet et GigabitEthernet.</li>
+        <li>Modifier la priorité STP pour observer l’élection d’un autre pont racine.</li>
+        <li>Couper une liaison puis désactiver un commutateur, et suivre le retour de la connectivité avec un ping continu.</li>
+      </ul>
+
+      <div class="cols">
+        <div class="box"><h4>Coûts observés</h4><p>FastEthernet : 19 · GigabitEthernet : 4</p></div>
+        <div class="box"><h4>Résultat</h4><p>Après une panne, STP recalcule l’arbre et peut réactiver un chemin de secours pour rétablir les communications.</p></div>
+      </div>
+
+      <h3 class="s">Technologies</h3>
+      <div class="chips"><span>Cisco Packet Tracer</span><span>STP · IEEE 802.1D</span><span>VLAN 1</span><span>FastEthernet</span><span>GigabitEthernet</span></div>
+
+      <div class="project-downloads">
+        <a class="btn" href="assets/documentation-spanning-tree.pdf" target="_blank" rel="noopener">Consulter la documentation PDF</a>
+        <a class="btn alt" href="assets/maquette-spanning-tree.pkt" download>Télécharger la maquette Packet Tracer</a>
+      </div>
     </section>
 
     <!-- PAGE : ÉPREUVE E5 -->
