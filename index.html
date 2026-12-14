@@ -73,6 +73,7 @@
       <p class="muted">Projets d’infrastructure et d’administration systèmes et réseaux.</p>
       <a class="go" href="#projet-1"><b>Étude du protocole Spanning Tree</b><small>Cisco Packet Tracer · Commutation · Redondance réseau</small></a>
       <a class="go" href="#projet-2"><b>Infrastructure réseau M2L</b><small>VLAN · DMZ · Services réseau · Cisco Packet Tracer</small></a>
+      <a class="go" href="#projet-3"><b>Segmentation réseau par VLAN et DHCP</b><small>VLAN 802.1Q · Routage inter-VLAN · DHCP centralisé</small></a>
     </section>
 
     <!-- FICHE PROJET : SPANNING TREE -->
@@ -138,6 +139,33 @@
       <div class="chips"><span>Cisco Packet Tracer</span><span>Commutateurs 2960</span><span>Routeurs 2811</span><span>VLAN</span><span>DMZ</span><span>DNS/DHCP</span><span>NAS</span><span>OCS</span><span>FTP</span><span>Serveur Web</span></div>
 
       <p class="note">Cette fiche décrit la maquette. Les objectifs du projet, les configurations réalisées et les résultats seront précisés à partir de ta documentation.</p>
+    </section>
+
+    <!-- FICHE PROJET : VLAN ET DHCP -->
+    <section class="page detail" data-page="projet-3" data-parent="projets">
+      <a class="back" href="#projets">← Retour aux projets</a>
+      <p class="eyebrow">Réseaux · Segmentation</p>
+      <h2>Segmentation réseau par VLAN et DHCP</h2>
+      <p class="intro">Mise en place de deux VLAN pour séparer les postes des services INFO et VENTES, avec attribution automatique des adresses IP par un serveur DHCP centralisé.</p>
+
+      <h3 class="s">Architecture et configuration</h3>
+      <ul class="project-list">
+        <li>Création des VLAN 2 (INFO) et 3 (VENTES), puis affectation des ports du commutateur aux postes concernés.</li>
+        <li>Transport des deux VLAN sur un lien trunk 802.1Q entre le commutateur et le routeur.</li>
+        <li>Configuration de sous-interfaces sur le routeur pour assurer le routage inter-VLAN.</li>
+        <li>Configuration du relais DHCP vers le serveur central à l’adresse 172.18.0.1.</li>
+      </ul>
+
+      <h3 class="s">Plan d’adressage final documenté</h3>
+      <div class="cols">
+        <div class="box"><h4>VLAN 2 · INFO</h4><p>Réseau 172.16.0.0/24<br>Passerelle 172.16.0.254<br>Pool DHCP à partir de 172.16.0.5</p></div>
+        <div class="box"><h4>VLAN 3 · VENTES</h4><p>Réseau 172.17.0.0/24<br>Passerelle 172.17.0.254<br>Pool DHCP à partir de 172.17.0.5</p></div>
+        <div class="box"><h4>Serveur DHCP</h4><p>Réseau 172.18.0.0/24<br>Adresse 172.18.0.1</p></div>
+      </div>
+
+      <h3 class="s">Vérifications</h3>
+      <p>Les vérifications portent sur l’état des interfaces et la table de routage, le renouvellement des baux DHCP depuis les postes et les tests de connectivité par ping.</p>
+      <div class="chips"><span>Cisco Packet Tracer</span><span>VLAN</span><span>802.1Q</span><span>Router-on-a-stick</span><span>DHCP relay</span></div>
     </section>
 
     <!-- PAGE : ÉPREUVE E5 -->
