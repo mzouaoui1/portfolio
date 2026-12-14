@@ -1,109 +1,227 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <link rel="stylesheet" href="portfolio.css">
-<channel>
-  <title>Veille technologique : anti-cheat au niveau du noyau</title>
-  <link>https://mzouaoui1.github.io/portfolio/</link>
-  <atom:link href="https://mzouaoui1.github.io/portfolio/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>Articles sélectionnés pour ma veille BTS SIO SISR : Vanguard, Denuvo, vie privée et sécurité des anti-cheat.</description>
-  <language>fr</language>
-  <lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio – BTS SIO SISR</title>
+<meta name="claude:search" content="Portfolio d’un étudiant en BTS SIO option SISR organisé en plusieurs pages : accueil, projets avec une page de détail par projet, épreuve E5, épreuve E6 et veille technologique. Les boutons ouvrent chaque page avec une transition douce. Style sobre bleu marine, thème clair et sombre.">
+<link rel="alternate" type="application/rss+xml" title="Veille anti-cheat" href="feed.xml">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
 
-  <item>
-    <title>Denuvo blocks hypervisor bypass used to crack 60 games</title>
-    <link>https://notebookcheck.net/Denuvo-blocks-hypervisor-bypass-used-to-crack-60-games-in-new-obstacle-for-piracy.1419498.0.html</link>
-    <guid isPermaLink="true">https://notebookcheck.net/Denuvo-blocks-hypervisor-bypass-used-to-crack-60-games-in-new-obstacle-for-piracy.1419498.0.html</guid>
-    <pubDate>Fri, 09 Oct 2026 12:00:00 +0000</pubDate>
-    <category>Actualité</category>
-    <category>Denuvo</category>
-    <description>Notebookcheck : Denuvo bloque la méthode par hyperviseur qui avait permis de contourner sa protection sur une soixantaine de jeux.</description>
-  </item>
+  <aside>
+    <div class="avatar" aria-hidden="true">PN</div>
+    <h1>Prénom Nom</h1>
+    <p class="role">Étudiant en BTS SIO, option SISR<br>Recherche stage ou alternance</p>
+    <nav class="toc" aria-label="Pages du site">
+      <a href="#accueil" data-nav="accueil">Accueil</a>
+      <a href="#projets" data-nav="projets">Projets</a>
+      <a href="#epreuve-e5" data-nav="epreuve-e5">Épreuve E5</a>
+      <a href="#epreuve-e6" data-nav="epreuve-e6">Épreuve E6</a>
+      <a href="#veille" data-nav="veille">Veille technologique</a>
+    </nav>
+    <div class="quick">
+      <a href="mailto:ton.email@exemple.fr">ton.email@exemple.fr</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">GitHub</a>
+    </div>
+  </aside>
 
-  <item>
-    <title>Riot's always-on anti-cheat is finally getting an off switch</title>
-    <link>https://www.techspot.com/news/112911-riot-always-anti-cheat-finally-getting-off-switch.html</link>
-    <guid isPermaLink="true">https://www.techspot.com/news/112911-riot-always-anti-cheat-finally-getting-off-switch.html</guid>
-    <pubDate>Sun, 28 Jun 2026 12:00:00 +0000</pubDate>
-    <category>Actualité</category>
-    <description>TechSpot : Vanguard peut ne plus se lancer au démarrage sur les PC qui répondent à des exigences de sécurité précises. Environ 35 % des joueurs sont déjà concernés.</description>
-  </item>
+  <main>
 
-  <item>
-    <title>A brief history of Denuvo DRM and the new hypervisor bypass</title>
-    <link>https://www.tomshardware.com/video-games/pc-gaming/a-brief-history-of-denuvo-drm-and-the-new-hypervisor-bypass-inside-the-cat-and-mouse-game-between-denuvo-and-the-piracy-scene</link>
-    <guid isPermaLink="true">https://www.tomshardware.com/video-games/pc-gaming/a-brief-history-of-denuvo-drm-and-the-new-hypervisor-bypass-inside-the-cat-and-mouse-game-between-denuvo-and-the-piracy-scene</guid>
-    <category>Historique</category>
-    <category>Denuvo</category>
-    <description>Tom's Hardware : l'histoire de Denuvo Anti-Tamper depuis 2014 et la nouvelle technique de contournement par hyperviseur.</description>
-  </item>
+    <!-- PAGE : ACCUEIL -->
+    <section class="page" data-page="accueil">
+      <p class="intro">Je conçois, déploie et sécurise des infrastructures réseaux et systèmes.</p>
+      <p>Présente-toi ici en trois ou quatre phrases : ton parcours, ce qui t’a mené vers l’informatique et ce que tu recherches.</p>
+      <p><a class="btn" href="#projets">Voir mes projets</a><a class="btn alt" href="#">Télécharger mon CV</a></p>
+      <div class="facts">
+        <div class="fact"><b>Formation</b><span>BTS SIO option SISR</span></div>
+        <div class="fact"><b>Recherche</b><span>Stage ou alternance</span></div>
+        <div class="fact"><b>Domaines</b><span>Réseaux, systèmes, cybersécurité</span></div>
+      </div>
+      <h3 class="s">Explorer le site</h3>
+      <a class="go" href="#projets"><b>Mes projets</b><small>Réalisations en cours, en stage ou personnelles</small></a>
+      <a class="go" href="#epreuve-e5"><b>Épreuve E5</b><small>Situations professionnelles et fiches de synthèse</small></a>
+      <a class="go" href="#epreuve-e6"><b>Épreuve E6</b><small>Situations professionnelles et fiches de synthèse</small></a>
+      <a class="go" href="#veille"><b>Veille technologique</b><small>Mon sujet, mes sources, mes dernières lectures</small></a>
+      <h3 class="s">Diplômes et formations</h3>
+      <ul class="tl">
+        <li><b>BTS SIO option SISR</b><span>Établissement, ville · 2025 – en cours</span></li>
+        <li><b>Formation précédente</b><span>Établissement, ville · années</span></li>
+        <li><b>Expérience ou stage</b><span>Entreprise · durée</span></li>
+      </ul>
+    </section>
 
-  <item>
-    <title>Denuvo Anti-Tamper</title>
-    <link>https://irdeto.com/video-games/denuvo-anti-cheat/anti-tamper</link>
-    <guid isPermaLink="true">https://irdeto.com/video-games/denuvo-anti-cheat/anti-tamper</guid>
-    <category>Denuvo</category>
-    <description>Irdeto (source officielle) : l'anti-tamper agit en mode utilisateur, sans accès au noyau, et ne remplace pas un anti-cheat.</description>
-  </item>
+    <!-- PAGE : PROJETS -->
+    <section class="page" data-page="projets">
+      <h2>Projets</h2>
+      <p class="muted">Clique sur un projet pour ouvrir sa page.</p>
+      <a class="go" href="#projet-1"><b>Titre du projet 1</b><small>Active Directory, GPO</small></a>
+      <a class="go" href="#projet-2"><b>Titre du projet 2</b><small>VLAN, pfSense</small></a>
+      <a class="go" href="#projet-3"><b>Titre du projet 3</b><small>Linux, supervision</small></a>
+    </section>
 
-  <item>
-    <title>Denuvo Kernel Anti-Cheat</title>
-    <link>https://irdeto.com/video-games/denuvo-anti-cheat/kernel-anti-cheat</link>
-    <guid isPermaLink="true">https://irdeto.com/video-games/denuvo-anti-cheat/kernel-anti-cheat</guid>
-    <category>Denuvo</category>
-    <category>Vie privée et sécurité</category>
-    <description>Irdeto (source officielle) : l'anti-cheat de Denuvo, avec un pilote noyau qui ne tourne que pendant que le jeu protégé est actif.</description>
-  </item>
+    <!-- PAGES : DÉTAIL DES PROJETS (une page par projet, copie le bloc pour en ajouter) -->
+    <section class="page detail" data-page="projet-1" data-parent="projets">
+      <a class="back" href="#projets">← Retour aux projets</a>
+      <h2>Titre du projet 1</h2>
+      <h4>Contexte</h4><p>Cours, stage ou projet personnel, et durée.</p>
+      <h4>Objectif</h4><p>Ce que le projet devait résoudre.</p>
+      <h4>Ma mission</h4><p>Ce que tu as concrètement réalisé, étape par étape.</p>
+      <h4>Technologies</h4><div class="chips"><span>Active Directory</span><span>GPO</span></div>
+      <h4>Documents</h4><p><a class="btn alt flush" href="#">Documentation (PDF)</a></p>
+    </section>
+    <section class="page detail" data-page="projet-2" data-parent="projets">
+      <a class="back" href="#projets">← Retour aux projets</a>
+      <h2>Titre du projet 2</h2>
+      <h4>Contexte</h4><p>Cours, stage ou projet personnel, et durée.</p>
+      <h4>Objectif</h4><p>Ce que le projet devait résoudre.</p>
+      <h4>Ma mission</h4><p>Ce que tu as concrètement réalisé, étape par étape.</p>
+      <h4>Technologies</h4><div class="chips"><span>VLAN</span><span>pfSense</span></div>
+      <h4>Documents</h4><p><a class="btn alt flush" href="#">Documentation (PDF)</a></p>
+    </section>
+    <section class="page detail" data-page="projet-3" data-parent="projets">
+      <a class="back" href="#projets">← Retour aux projets</a>
+      <h2>Titre du projet 3</h2>
+      <h4>Contexte</h4><p>Cours, stage ou projet personnel, et durée.</p>
+      <h4>Objectif</h4><p>Ce que le projet devait résoudre.</p>
+      <h4>Ma mission</h4><p>Ce que tu as concrètement réalisé, étape par étape.</p>
+      <h4>Technologies</h4><div class="chips"><span>Linux</span><span>Supervision</span></div>
+      <h4>Documents</h4><p><a class="btn alt flush" href="#">Documentation (PDF)</a></p>
+    </section>
 
-  <item>
-    <title>A message about Vanguard from our security and privacy teams</title>
-    <link>https://www.riotgames.com/en/news/a-message-about-vanguard-from-our-security-privacy-teams</link>
-    <guid isPermaLink="true">https://www.riotgames.com/en/news/a-message-about-vanguard-from-our-security-privacy-teams</guid>
-    <category>Vie privée et sécurité</category>
-    <description>Riot Games (2020) : les trois composants de Vanguard (client, pilote, plateforme) et l'affirmation que Riot ne collecte pas plus de données personnelles qu'avant.</description>
-  </item>
+    <!-- PAGE : ÉPREUVE E5 -->
+    <section class="page" data-page="epreuve-e5">
+      <h2>Épreuve E5</h2>
+      <p class="muted">Mes situations professionnelles et leurs fiches de synthèse.</p>
+      <a class="go" href="#"><b>Situation 1</b><small>Contexte, mission, résultat · fiche PDF à ajouter</small></a>
+      <a class="go" href="#"><b>Situation 2</b><small>Contexte, mission, résultat · fiche PDF à ajouter</small></a>
+    </section>
 
-  <item>
-    <title>Riot nécessite un logiciel anti-triche au niveau du noyau</title>
-    <link>https://tuta.com/fr/blog/riot-requires-kernel-level-anticheat</link>
-    <guid isPermaLink="true">https://tuta.com/fr/blog/riot-requires-kernel-level-anticheat</guid>
-    <category>Vie privée et sécurité</category>
-    <description>Tuta (en français) : le point de vue de défenseurs de la vie privée sur Vanguard, le lien de Riot avec Tencent et l'identification du matériel.</description>
-  </item>
+    <!-- PAGE : ÉPREUVE E6 -->
+    <section class="page" data-page="epreuve-e6">
+      <h2>Épreuve E6</h2>
+      <p class="muted">Mes situations professionnelles et leurs fiches de synthèse.</p>
+      <a class="go" href="#"><b>Situation 1</b><small>Contexte, mission, résultat · fiche PDF à ajouter</small></a>
+      <a class="go" href="#"><b>Situation 2</b><small>Contexte, mission, résultat · fiche PDF à ajouter</small></a>
+    </section>
 
-  <item>
-    <title>If It Looks Like a Rootkit and Deceives Like a Rootkit</title>
-    <link>https://arxiv.org/abs/2408.00500</link>
-    <guid isPermaLink="true">https://arxiv.org/abs/2408.00500</guid>
-    <pubDate>Thu, 01 Aug 2024 12:00:00 +0000</pubDate>
-    <category>Vie privée et sécurité</category>
-    <description>arXiv, conférence ARES 2024 : compare BattlEye, Easy Anti-Cheat, FACEIT et Vanguard à des rootkits selon sept critères. FACEIT et Vanguard sont jugés proches d'un rootkit.</description>
-  </item>
+    <!-- PAGE : VEILLE -->
+    <section class="page" data-page="veille">
+      <h2>Veille technologique : les anti-cheat au niveau du noyau</h2>
+      <p class="intro">Jusqu’où une application peut-elle aller dans l’accès aux droits de l’utilisateur sans mettre sa vie privée en danger ?</p>
 
-  <item>
-    <title>A Brief History of Game Cheating</title>
-    <link>https://www.cyberark.com/resources/endpoint-privilege-security/a-brief-history-of-game-cheating</link>
-    <guid isPermaLink="true">https://www.cyberark.com/resources/endpoint-privilege-security/a-brief-history-of-game-cheating</guid>
-    <category>Vie privée et sécurité</category>
-    <description>CyberArk : une faille d'élévation de privilèges dans un anti-cheat très répandu a permis à des attaquants de désactiver des antivirus.</description>
-  </item>
+      <h3 class="s">Présentation du sujet</h3>
+      <div class="cols">
+        <div class="box"><h4>C’est quoi un anti-cheat ?</h4><p>Un logiciel qui détecte les joueurs qui trichent (visée automatique, vision à travers les murs…) pour garder une partie équitable. Il fonctionne un peu comme un antivirus, mais dédié aux jeux.</p></div>
+        <div class="box"><h4>Le noyau (kernel, Ring 0)</h4><p>Le noyau est le cœur du système d’exploitation. Un programme qui s’y exécute a plus de droits que l’utilisateur lui-même et peut observer tout le système.</p></div>
+        <div class="box"><h4>Détecter ce qui est à l’extérieur de la machine</h4><p>Certaines triches lisent la mémoire du jeu depuis un matériel externe (carte DMA). Un pilote noyau ne voit pas toujours cette lecture, d’où des couches en plus : contrôles côté serveur et analyse du comportement du joueur.</p></div>
+      </div>
 
-  <item>
-    <title>Cybersecurity in competitive online gaming</title>
-    <link>https://www.tripwire.com/state-of-security/cybersecurity-in-competitive-online-gaming-cheating-mitigation-and-vulnerabilities</link>
-    <guid isPermaLink="true">https://www.tripwire.com/state-of-security/cybersecurity-in-competitive-online-gaming-cheating-mitigation-and-vulnerabilities</guid>
-    <category>Vie privée et sécurité</category>
-    <category>Historique</category>
-    <description>Tripwire : distingue les anti-cheat Ring 0 (EAC, Vanguard, BattlEye) du Ring 3 (VAC), qui ne peut pas agir sur les pilotes ni le matériel.</description>
-  </item>
+      <h3 class="s">Historique</h3>
+      <ul class="tl">
+        <li><b>2000 · PunkBuster</b><span>L’un des premiers anti-cheat côté client, apparu avec Battlefield 1942.</span></li>
+        <li><b>2002 · Valve Anti-Cheat (VAC)</b><span>Lancé par Valve avec Counter-Strike 1.4. Il agit surtout en mode utilisateur (Ring 3).</span></li>
+        <li><b>2004 · BattlEye</b><span>Créé par le développeur allemand Bastian Suter, d’abord pour Battlefield Vietnam.</span></li>
+        <li><b>2006 · Easy Anti-Cheat (EAC)</b><span>Créé par deux développeurs finlandais pour des ligues Counter-Strike 1.6, racheté par Epic Games en 2018.</span></li>
+        <li><b>Vers 2014 · Denuvo Anti-Tamper</b><span>Protection anti-crack des jeux. Ce n’est pas un anti-cheat.</span></li>
+        <li><b>2020 · Vanguard (Riot Games)</b><span>Pilote noyau chargé dès le démarrage de Windows pour Valorant. Il déclenche un débat sur la vie privée.</span></li>
+        <li><b>Juin 2026 · Vanguard « à la demande »</b><span>Riot ne le lance plus au démarrage sur les PC suffisamment sécurisés.</span></li>
+        <li><b>Octobre 2026 · Denuvo contre le contournement par hyperviseur</b><span>L’éditeur réagit à une technique qui avait servi à casser une soixantaine de jeux.</span></li>
+      </ul>
 
-  <item>
-    <title>History of anticheat</title>
-    <link>https://blog.gistre.epita.fr/posts/lucas.demenais-2025-06-24-history_of_anticheat/</link>
-    <guid isPermaLink="true">https://blog.gistre.epita.fr/posts/lucas.demenais-2025-06-24-history_of_anticheat/</guid>
-    <pubDate>Tue, 24 Jun 2025 12:00:00 +0000</pubDate>
-    <category>Historique</category>
-    <description>Blog GISTRE (EPITA) : de PunkBuster et VAC aux solutions clés en main comme BattlEye et Easy Anti-Cheat.</description>
-  </item>
+      <h3 class="s">Anti-cheat et anti-crack : ne pas confondre</h3>
+      <div class="cols">
+        <div class="box"><h4>Anti-cheat</h4><p>Détecte les tricheurs pendant la partie.</p><ul><li>Ring 3 : VAC</li><li>Ring 0 : EAC, BattlEye, Vanguard, Denuvo Anti-Cheat</li></ul></div>
+        <div class="box"><h4>Anti-crack (anti-tamper)</h4><p>Protège l’exécutable du jeu contre le piratage et la modification. Denuvo Anti-Tamper fonctionne en mode utilisateur, sans accès au noyau, selon l’éditeur Irdeto.</p></div>
+      </div>
 
-</channel>
-</rss>
+      <h3 class="s">Actualité : le nouveau chantier de Riot</h3>
+      <p>Depuis 2020, Vanguard se chargeait au démarrage du PC et restait actif en permanence. Depuis le 28 juin 2026, il peut ne tourner que pendant une partie. Cette option n’est disponible que sur les PC qui s’appuient sur les protections de Windows : Secure Boot, TPM 2.0, isolation par virtualisation (VBS), HVCI et IOMMU, avec Windows 11 25H2 ou plus récent. Riot estime qu’environ 35 % de ses joueurs sont déjà éligibles.</p>
+      <p class="note">Le noyau reste utilisé pendant la partie : Riot réduit la durée d’exposition, pas le niveau d’accès.</p>
+
+      <h3 class="s">Vie privée et droits de l’utilisateur</h3>
+      <div class="cols">
+        <div class="box"><h4>Les risques évoqués</h4><ul><li>Accès très large au système tant que le pilote est actif</li><li>Identifiant matériel (HWID) pour bannir une machine</li><li>Pilote lui-même attaquable : une faille dans un anti-cheat a déjà servi à désactiver des antivirus</li><li>Code fermé, donc difficile à auditer</li></ul></div>
+        <div class="box"><h4>Les réponses des éditeurs</h4><ul><li>Riot affirme ne pas collecter plus de données personnelles que l’ancien anti-cheat de League of Legends</li><li>Pilote actif seulement pendant le jeu (BattlEye, EAC, Denuvo)</li><li>Vanguard à la demande depuis 2026</li></ul></div>
+      </div>
+      <p>Mon analyse : l’efficacité d’un anti-cheat passe par un accès profond au système, mais cet accès doit être limité dans le temps, transparent et contrôlable par l’utilisateur. La tendance 2026 va dans ce sens.</p>
+
+      <h3 class="s">Mes méthodes de veille</h3>
+      <div class="cols">
+        <div class="box"><h4>Push : l’information vient à moi</h4><p>Je m’abonne, et les nouveautés arrivent toutes seules.</p><ul><li>Alertes Google Alerts : « kernel anti-cheat », « Vanguard », « Denuvo »</li><li>Flux RSS des sites spécialisés</li><li>Newsletters et notifications</li></ul></div>
+        <div class="box"><h4>Pull : je vais chercher l’information</h4><p>Je fais la démarche de consulter les sources.</p><ul><li>Recherches ciblées sur Google et arXiv</li><li>Visite régulière de TechSpot, Tom’s Hardware, Notebookcheck</li><li>Blogs officiels de Riot et d’Irdeto</li></ul></div>
+      </div>
+      <p class="note">Garde dans cette section uniquement les outils que tu utilises vraiment, avec ta fréquence (par exemple une fois par semaine). Le jury posera la question.</p>
+      <p><b>Fiabilité des sources :</b> je croise des sources officielles (Riot, Irdeto), de la presse spécialisée, de la recherche académique et quelques analyses techniques. Les forums et blogs sont recoupés avant d’être retenus.</p>
+
+      <h3 class="s">Flux RSS</h3>
+      <p>Mes articles retenus sont aussi disponibles en flux RSS : ajoute-le à ton lecteur (Feedly, Inoreader…) pour recevoir mes nouveautés sans revenir sur le site. C’est la méthode push.</p>
+      <p><a class="btn alt flush" href="feed.xml">S’abonner au flux RSS</a></p>
+
+      <h3 class="s">Articles retenus</h3>
+      <div class="flt" role="group" aria-label="Filtrer les articles">
+        <button class="on" data-f="all">Tous</button><button data-f="actu">Actualité</button><button data-f="histo">Historique</button><button data-f="privee">Vie privée et sécurité</button><button data-f="denuvo">Denuvo</button>
+      </div>
+
+      <a class="go art" data-cat="actu" href="https://www.techspot.com/news/112911-riot-always-anti-cheat-finally-getting-off-switch.html" target="_blank" rel="noopener"><b>Riot’s always-on anti-cheat is finally getting an off switch</b><small><span class="meta">TechSpot · 28 juin 2026 · Presse spécialisée</span><br>Vanguard peut ne plus se lancer au démarrage sur les PC répondant à des exigences de sécurité précises. Environ 35 % des joueurs sont déjà concernés.</small></a>
+
+      <a class="go art" data-cat="actu denuvo" href="https://notebookcheck.net/Denuvo-blocks-hypervisor-bypass-used-to-crack-60-games-in-new-obstacle-for-piracy.1419498.0.html" target="_blank" rel="noopener"><b>Denuvo blocks hypervisor bypass used to crack 60 games</b><small><span class="meta">Notebookcheck · 9 octobre 2026 · Presse spécialisée</span><br>Denuvo bloque la méthode par hyperviseur qui avait permis de contourner sa protection sur une soixantaine de jeux.</small></a>
+
+      <a class="go art" data-cat="histo denuvo" href="https://www.tomshardware.com/video-games/pc-gaming/a-brief-history-of-denuvo-drm-and-the-new-hypervisor-bypass-inside-the-cat-and-mouse-game-between-denuvo-and-the-piracy-scene" target="_blank" rel="noopener"><b>A brief history of Denuvo DRM and the new hypervisor bypass</b><small><span class="meta">Tom’s Hardware · 2026 · Presse spécialisée</span><br>Retrace l’histoire de Denuvo Anti-Tamper depuis 2014 et explique la nouvelle technique de contournement par hyperviseur.</small></a>
+
+      <a class="go art" data-cat="denuvo" href="https://irdeto.com/video-games/denuvo-anti-cheat/anti-tamper" target="_blank" rel="noopener"><b>Denuvo Anti-Tamper</b><small><span class="meta">Irdeto · Source officielle</span><br>Selon l’éditeur, l’anti-tamper agit en mode utilisateur, sans accès au noyau, et ne remplace pas un anti-cheat.</small></a>
+
+      <a class="go art" data-cat="denuvo privee" href="https://irdeto.com/video-games/denuvo-anti-cheat/kernel-anti-cheat" target="_blank" rel="noopener"><b>Denuvo Kernel Anti-Cheat</b><small><span class="meta">Irdeto · Source officielle</span><br>Le produit anti-cheat de Denuvo, avec pilote noyau qui, d’après l’éditeur, ne tourne que pendant que le jeu protégé est actif.</small></a>
+
+      <a class="go art" data-cat="privee" href="https://www.riotgames.com/en/news/a-message-about-vanguard-from-our-security-privacy-teams" target="_blank" rel="noopener"><b>A message about Vanguard from our security and privacy teams</b><small><span class="meta">Riot Games · 2020 · Source officielle</span><br>Riot décrit les trois composants de Vanguard (client, pilote, plateforme) et affirme ne pas collecter plus de données personnelles qu’avant.</small></a>
+
+      <a class="go art" data-cat="privee" href="https://tuta.com/fr/blog/riot-requires-kernel-level-anticheat" target="_blank" rel="noopener"><b>Riot nécessite un logiciel anti-triche au niveau du noyau</b><small><span class="meta">Tuta · En français · Blog d’un éditeur de messagerie chiffrée</span><br>Point de vue de défenseurs de la vie privée sur Vanguard, sur le lien de Riot avec Tencent et sur l’identification du matériel. À recouper avec les sources officielles.</small></a>
+
+      <a class="go art" data-cat="privee" href="https://arxiv.org/abs/2408.00500" target="_blank" rel="noopener"><b>If It Looks Like a Rootkit and Deceives Like a Rootkit</b><small><span class="meta">arXiv, conférence ARES 2024 · 1er août 2024 · Recherche académique</span><br>Compare quatre anti-cheat noyau (BattlEye, EAC, FACEIT, Vanguard) aux rootkits selon sept critères. FACEIT et Vanguard sont jugés proches d’un rootkit.</small></a>
+
+      <a class="go art" data-cat="privee" href="https://www.cyberark.com/resources/endpoint-privilege-security/a-brief-history-of-game-cheating" target="_blank" rel="noopener"><b>A Brief History of Game Cheating</b><small><span class="meta">CyberArk · Éditeur de sécurité</span><br>Rappelle qu’une faille d’élévation de privilèges dans un anti-cheat très répandu a permis à des attaquants de désactiver des antivirus.</small></a>
+
+      <a class="go art" data-cat="privee histo" href="https://www.tripwire.com/state-of-security/cybersecurity-in-competitive-online-gaming-cheating-mitigation-and-vulnerabilities" target="_blank" rel="noopener"><b>Cybersecurity in competitive online gaming</b><small><span class="meta">Tripwire · Éditeur de sécurité</span><br>Distingue les anti-cheat Ring 0 (EAC, Vanguard, BattlEye) du Ring 3 (VAC), qui ne peut pas agir sur les pilotes ni le matériel.</small></a>
+
+      <a class="go art" data-cat="histo" href="https://blog.gistre.epita.fr/posts/lucas.demenais-2025-06-24-history_of_anticheat/" target="_blank" rel="noopener"><b>History of anticheat</b><small><span class="meta">Blog GISTRE, EPITA · 24 juin 2025 · Blog d’école d’ingénieurs</span><br>De PunkBuster et VAC aux solutions clés en main comme BattlEye et Easy Anti-Cheat.</small></a>
+    </section>
+
+    <footer>© 2026 Prénom Nom · Portfolio BTS SIO SISR</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var pages=document.querySelectorAll(".page"),links=document.querySelectorAll(".toc a"),current=null;
+  function route(){
+    var id=decodeURIComponent(location.hash.slice(1))||"accueil",page=null;
+    pages.forEach(function(p){if(p.dataset.page===id)page=p});
+    if(!page){id="accueil";pages.forEach(function(p){if(p.dataset.page===id)page=p})}
+    pages.forEach(function(p){p.classList.toggle("on",p===page)});
+    var nav=page.dataset.parent||id;
+    links.forEach(function(a){
+      var on=a.dataset.nav===nav;
+      a.classList.toggle("on",on);
+      if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    });
+    if(current!==null)window.scrollTo({top:0,behavior:"instant"});
+    current=id;
+    document.title=(page.querySelector("h2")?page.querySelector("h2").textContent+" – ":"")+"Portfolio BTS SIO SISR";
+  }
+  document.querySelectorAll(".flt button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll(".flt button").forEach(function(x){x.classList.toggle("on",x===b)});
+      var c=b.dataset.f;
+      document.querySelectorAll(".art").forEach(function(a){a.hidden=c!=="all"&&(" "+a.dataset.cat+" ").indexOf(" "+c+" ")<0});
+    });
+  });
+  window.addEventListener("hashchange",route);
+  route();
+})();
+</script>
+</body>
+</html>
