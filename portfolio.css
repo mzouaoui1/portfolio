@@ -1,0 +1,558 @@
+/* ==========================================================
+   Portfolio BTS SIO SISR – feuille de style
+   Sommaire :
+   1. Variables (thème clair / sombre)
+   2. Base
+   3. Mise en page et colonne latérale
+   4. Pages et transitions
+   5. Titres et textes
+   6. Boutons et liens
+   7. Cartes, listes et étiquettes
+   8. Veille : filtres et articles
+   9. Responsive (mobile)
+   10. Accessibilité (animations réduites)
+   ========================================================== */
+
+
+/* 1. VARIABLES ------------------------------------------------
+   Pour changer les couleurs du site, modifie uniquement ce bloc. */
+:root {
+  /* Couleurs (thème clair) */
+  --bg: #F4F6F9;          /* fond de page */
+  --panel: #FFFFFF;       /* fond des cartes */
+  --ink: #0B2545;         /* texte principal */
+  --muted: #556277;       /* texte secondaire */
+  --line: #D6DCE5;        /* traits et bordures */
+  --accent: #2457C5;      /* couleur principale (liens, boutons) */
+  --soft: #E3ECFB;        /* fond discret de l'accent */
+  --on: #FFFFFF;          /* texte posé sur l'accent */
+
+  /* Polices */
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Manrope", system-ui, sans-serif;
+
+  color-scheme: light;
+  box-sizing: border-box;
+
+  /* Marges de sécurité des téléphones à encoche */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Thème sombre automatique (selon l'appareil) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1626;
+    --panel: #13213A;
+    --ink: #E8EEF7;
+    --muted: #9FB0C7;
+    --line: #263754;
+    --accent: #7FA8F5;
+    --soft: #1B2E52;
+    --on: #0C1626;
+    color-scheme: dark;
+  }
+}
+
+/* Thème sombre forcé (data-theme="dark" sur <html>) */
+:root[data-theme="dark"] {
+  --bg: #0C1626;
+  --panel: #13213A;
+  --ink: #E8EEF7;
+  --muted: #9FB0C7;
+  --line: #263754;
+  --accent: #7FA8F5;
+  --soft: #1B2E52;
+  --on: #0C1626;
+  color-scheme: dark;
+}
+
+
+/* 2. BASE ----------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(80px + env(safe-area-inset-top, 0px));
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 clamp(0.97rem, 0.93rem + 0.2vw, 1.06rem) / 1.65 var(--sans);
+}
+
+/* Bande de fond sous l'encoche des téléphones */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 30;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+
+/* 3. MISE EN PAGE ET COLONNE LATÉRALE ------------------------- */
+.layout {
+  width: min(1160px, 100% - 2.5rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(1.5rem, 5vw, 4rem);
+}
+
+aside {
+  position: sticky;
+  top: calc(2rem + env(safe-area-inset-top, 0px));
+  align-self: start;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.1rem;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--accent);
+  font: 600 1.7rem var(--serif);
+}
+
+aside h1 {
+  margin: 0 0 0.35rem;
+  font: 600 clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem) / 1.15 var(--serif);
+}
+
+.role {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+/* Menu des pages */
+.toc {
+  display: grid;
+  gap: 0.15rem;
+  margin-bottom: 1.75rem;
+}
+
+.toc a {
+  padding: 0.4rem 0 0.4rem 1rem;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.25s, border-color 0.25s, padding 0.25s;
+}
+
+.toc a:hover {
+  color: var(--ink);
+}
+
+.toc a.on {
+  padding-left: 1.25rem;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Liens de contact */
+.quick {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.quick a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.quick a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  padding-top: 2.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+
+/* 4. PAGES ET TRANSITIONS ------------------------------------- */
+.page {
+  display: none;
+}
+
+.page.on {
+  display: block;
+  animation: enter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* 5. TITRES ET TEXTES ----------------------------------------- */
+h2 {
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+  font: 600 clamp(1.5rem, 1.2rem + 1.2vw, 2rem) / 1.2 var(--serif);
+}
+
+h3.s {
+  margin: 2.25rem 0 1rem;
+  font: 600 1.15rem var(--serif);
+}
+
+.intro {
+  max-width: 34em;
+  margin: 0 0 1rem;
+  font: 500 clamp(1.25rem, 1rem + 1.2vw, 1.7rem) / 1.4 var(--serif);
+}
+
+p {
+  max-width: 62ch;
+  margin: 0 0 1rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.note {
+  max-width: 62ch;
+  padding: 0.9rem 1.1rem;
+  border-radius: 10px;
+  background: var(--soft);
+  font-size: 0.93rem;
+}
+
+.meta {
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Sous-titres des pages de projet */
+.detail h4 {
+  margin: 1.5rem 0 0.3rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+
+/* 6. BOUTONS ET LIENS ----------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s, filter 0.25s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+/* Bouton secondaire (contour) */
+.btn.alt {
+  margin-left: 0.5rem;
+  border: 1.5px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+
+/* Bouton sans marge (quand il est seul sur sa ligne) */
+.btn.alt.flush {
+  margin: 0;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+
+/* 7. CARTES, LISTES ET ÉTIQUETTES ----------------------------- */
+
+/* Lien-carte : ouvre une page ou un article */
+.go {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 1rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  text-decoration: none;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.go:hover {
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(11, 37, 69, 0.08);
+  transform: translateX(6px);
+}
+
+.go b {
+  font: 600 1.1rem var(--serif);
+}
+
+.go small {
+  grid-column: 1;
+  color: var(--muted);
+}
+
+.go::after {
+  content: "→";
+  grid-row: 1 / 3;
+  grid-column: 2;
+  color: var(--accent);
+  font-size: 1.4rem;
+  transition: transform 0.25s;
+}
+
+.go:hover::after {
+  transform: translateX(4px);
+}
+
+/* Chiffres clés de l'accueil */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.fact {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.fact b {
+  display: block;
+  font-weight: 600;
+}
+
+.fact span {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+/* Blocs en colonnes */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.box {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.box h4 {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  font: 600 1.05rem var(--serif);
+}
+
+.box p {
+  margin: 0 0 0.6rem;
+  font-size: 0.97rem;
+}
+
+.box ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+}
+
+/* Étiquettes (technologies) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.chips span {
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+/* Frise chronologique (parcours, historique) */
+.tl {
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--line);
+  list-style: none;
+}
+
+.tl li {
+  position: relative;
+  padding: 0 0 1.4rem 1.5rem;
+}
+
+.tl li::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.tl b {
+  display: block;
+}
+
+.tl span {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+
+/* 8. VEILLE : FILTRES ET ARTICLES ----------------------------- */
+.flt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.flt button {
+  padding: 0.35rem 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 500 0.9rem var(--sans);
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+
+.flt button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.flt button.on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on);
+}
+
+/* Article filtré : on le masque (le display:grid de .go l'emporterait sinon) */
+.go.art[hidden] {
+  display: none;
+}
+
+.go.art small {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+
+/* 9. RESPONSIVE (MOBILE) -------------------------------------- */
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    position: static;
+  }
+
+  /* Le menu devient une barre horizontale qui reste en haut */
+  .toc {
+    display: flex;
+    gap: 1rem;
+    margin: 0 -1.25rem 1.5rem;
+    padding: 0.4rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    overflow-x: auto;
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+  }
+
+  .toc a {
+    padding: 0.4rem 0;
+    border-bottom: 2px solid transparent;
+    border-left: 0;
+    white-space: nowrap;
+  }
+
+  .toc a.on {
+    padding-left: 0;
+    border-color: var(--accent);
+  }
+
+  .btn.alt {
+    margin: 0.5rem 0 0;
+  }
+}
+
+
+/* 10. ACCESSIBILITÉ ------------------------------------------- */
+/* Coupe les animations si l'appareil demande moins de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
