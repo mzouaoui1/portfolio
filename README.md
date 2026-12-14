@@ -13,4 +13,4 @@ Le site est statique. Pour le publier avec GitHub Pages, sélectionner la branch
 
 ## Personnalisation
 
-Mettre à jour le profil, les coordonnées, les projets et les documents E5/E6 dans `index.html`. Les couleurs et la mise en page se règlent dans `portfolio.css`.
+Mettre à jour le profil, les coordonnées, les projets et la fiche E5 dans `index.html`. Les couleurs et la mise en page se règlent dans `portfolio.css`.
