@@ -256,16 +256,16 @@
         <div class="box"><h4>Anti-crack (anti-tamper)</h4><p>Protège l’exécutable du jeu contre le piratage et la modification. Denuvo Anti-Tamper fonctionne en mode utilisateur, sans accès au noyau, selon l’éditeur Irdeto.</p></div>
       </div>
 
-      <h3 class="s">Actualité : le nouveau chantier de Riot</h3>
-      <p>Depuis 2020, Vanguard se chargeait au démarrage du PC et restait actif en permanence. Depuis le 28 juin 2026, il peut ne tourner que pendant une partie. Cette option n’est disponible que sur les PC qui s’appuient sur les protections de Windows : Secure Boot, TPM 2.0, isolation par virtualisation (VBS), HVCI et IOMMU, avec Windows 11 25H2 ou plus récent. Riot estime qu’environ 35 % de ses joueurs sont déjà éligibles.</p>
-      <p class="note">Le noyau reste utilisé pendant la partie : Riot réduit la durée d’exposition, pas le niveau d’accès.</p>
+      <h3 class="s">Actualités : protections du système et contrôle des sanctions</h3>
+      <p>Les publications de décembre 2026 abordent plusieurs aspects de la lutte contre la triche : les résultats annoncés pour Javelin dans Battlefield 6, les détections liées aux périphériques dans Apex Legends, le contrôle humain des sanctions dans The Crew Motorfest et les exigences TPM / Secure Boot de VALORANT.</p>
+      <p class="note">Lecture pour la veille : examiner à la fois les moyens techniques, la mesure des résultats et les conséquences pour les utilisateurs. Les explications et les limites de chaque annonce figurent dans les articles ci-dessous.</p>
 
       <h3 class="s">Vie privée et droits de l’utilisateur</h3>
       <div class="cols">
         <div class="box"><h4>Les risques évoqués</h4><ul><li>Accès très large au système tant que le pilote est actif</li><li>Identifiant matériel (HWID) pour bannir une machine</li><li>Pilote lui-même attaquable : une faille dans un anti-cheat a déjà servi à désactiver des antivirus</li><li>Code fermé, donc difficile à auditer</li></ul></div>
         <div class="box"><h4>Les réponses des éditeurs</h4><ul><li>Riot affirme ne pas collecter plus de données personnelles que l’ancien anti-cheat de League of Legends</li><li>Pilote actif seulement pendant le jeu (BattlEye, EAC, Denuvo)</li><li>Vanguard à la demande depuis 2026</li></ul></div>
       </div>
-      <p>Mon analyse : l’efficacité d’un anti-cheat passe par un accès profond au système, mais cet accès doit être limité dans le temps, transparent et contrôlable par l’utilisateur. La tendance 2026 va dans ce sens.</p>
+      <p>Analyse : un pilote noyau peut apporter des moyens de détection supplémentaires. Les annonces récentes montrent aussi le rôle des protections du système, des contrôles sur les périphériques et de la modération. Pour comparer ces approches, il faut examiner leur efficacité annoncée, les erreurs possibles, les données utilisées et les contraintes pour les joueurs.</p>
 
       <h3 class="s">Mes méthodes de veille</h3>
       <div class="cols">
@@ -276,9 +276,43 @@
       <p><b>Fiabilité des sources :</b> je croise des sources officielles (Riot, Irdeto), de la presse spécialisée, de la recherche académique et quelques analyses techniques. Les forums et blogs sont recoupés avant d’être retenus.</p>
 
       <h3 class="s">Articles retenus</h3>
+      <p class="muted">Dernière mise à jour : <time datetime="2026-12-23">23 décembre 2026</time>. Les quatre publications ajoutées sont présentées de la plus récente à la plus ancienne. Chaque fiche distingue l’annonce de l’éditeur, son explication et l’analyse pour la veille.</p>
+      <p class="note">Les nouvelles sources sont des publications officielles d’éditeurs : elles décrivent leurs annonces, mais leurs résultats ne constituent pas une évaluation indépendante. Les dates affichées sont celles des publications, pas celles de cette mise à jour.</p>
       <div class="flt" role="group" aria-label="Filtrer les articles">
         <button class="on" data-f="all">Tous</button><button data-f="actu">Actualité</button><button data-f="histo">Historique</button><button data-f="privee">Vie privée et sécurité</button><button data-f="denuvo">Denuvo</button>
       </div>
+
+      <a class="go art" data-cat="actu" data-article="battlefield-novembre-2026" href="https://www.ea.com/games/battlefield/news/battlefield-6-anticheat-metrics-november26" target="_blank" rel="noopener">
+        <b>Battlefield 6 : comprendre les résultats annoncés pour Javelin</b>
+        <small><span class="meta"><time datetime="2026-12-21">21 décembre 2026</time> · EA · Bilan officiel portant sur novembre 2026</span><br>
+        <strong>Ce qui change :</strong> EA annonce 200 188 tentatives de triche ou de modification du jeu bloquées en novembre. Son indicateur MIR passe de 3,30 % au début du mois à 3,16 % à la fin.<br>
+        <strong>Pour comprendre :</strong> Le MIR mesure la part des parties affectées par au moins un tricheur selon la définition d’EA, qui inclut aussi des joueurs signalés comme suspects. Ce pourcentage ne représente donc pas la proportion de joueurs définitivement reconnus comme tricheurs.<br>
+        <strong>Analyse pour la veille :</strong> Pour évaluer un anti-cheat, il faut comprendre les indicateurs utilisés. Ces chiffres proviennent de l’éditeur : ils ne constituent pas une mesure indépendante et ne renseignent pas, à eux seuls, sur la vie privée.</small>
+      </a>
+
+      <a class="go art" data-cat="actu privee" data-article="apex-decembre-2026" href="https://forums.ea.com/blog/apex-legends-game-info-hub-en/anti-cheat-enforcement-update---12162026/13938892" target="_blank" rel="noopener">
+        <b>Apex Legends : la lutte contre la triche concerne aussi les périphériques</b>
+        <small><span class="meta"><time datetime="2026-12-16">16 décembre 2026</time> · EA / Respawn · Communication officielle</span><br>
+        <strong>Ce qui change :</strong> L’équipe annonce de nouvelles actions contre les matériels et logiciels de manette non autorisés, sur plusieurs plateformes. Elle indique aussi intégrer des détections ciblées à Javelin et recourir à des bannissements matériels.<br>
+        <strong>Pour comprendre :</strong> Un bannissement matériel vise un équipement identifié, au-delà d’un seul compte. Cette annonce concerne aussi les consoles : elle ne signifie pas que leur protection utilise le même pilote noyau que sur PC.<br>
+        <strong>Analyse pour la veille :</strong> La lutte contre la triche combine plusieurs mécanismes. Le lien avec la veille porte aussi sur l’identification des équipements et le traitement des contestations. Cette publication ne permet pas, à elle seule, de mesurer les erreurs de détection.</small>
+      </a>
+
+      <a class="go art" data-cat="actu privee" data-article="motorfest-decembre-2026" href="https://www.ubisoft.com/en-au/game/the-crew/motorfest/news-updates/x7U1lNzvcGV9Sw99itmmA/the-crew-motorfest-anticheat-update" target="_blank" rel="noopener">
+        <b>The Crew Motorfest : un contrôle humain avant les sanctions</b>
+        <small><span class="meta"><time datetime="2026-12-16">16 décembre 2026</time> · Ubisoft · Communication officielle</span><br>
+        <strong>Ce qui change :</strong> Ubisoft annonce de nouveaux outils de détection. Au moment de la publication, chaque cas est examiné par les équipes de modération avant une décision, avec des sanctions allant de l’avertissement au bannissement permanent.<br>
+        <strong>Pour comprendre :</strong> Détecter un comportement suspect et décider d’une sanction sont deux étapes distinctes. L’éditeur souligne aussi que certains scores anormaux peuvent provenir de l’exploitation de mécanismes du jeu.<br>
+        <strong>Analyse pour la veille :</strong> Cet exemple élargit la veille à la place du contrôle humain. Il ne prouve ni l’absence d’erreurs ni l’emploi d’un pilote Ring 0 : l’article ne précise pas ce dernier point.</small>
+      </a>
+
+      <a class="go art" data-cat="actu privee" data-article="valorant-decembre-2026" href="https://playvalorant.com/fr-fr/news/game-updates/valorant-patch-notes-13-11/" target="_blank" rel="noopener">
+        <b>VALORANT : TPM et Secure Boot étendus aux joueurs Windows 10 concernés</b>
+        <small><span class="meta"><time datetime="2026-12-01">1er décembre 2026</time> · Riot Games · Notes de patch 13.11</span><br>
+        <strong>Ce qui change :</strong> Riot annonce l’activation obligatoire de TPM et Secure Boot à partir du 11 décembre pour les joueurs Ascendant et plus sur PC. La section détaillée vise Windows 10, ces exigences étant déjà présentes sous Windows 11. Une extension à d’autres rangs est annoncée pour 2027.<br>
+        <strong>Pour comprendre :</strong> Secure Boot aide à empêcher le chargement de composants non autorisés au démarrage. Le TPM fournit des fonctions de sécurité matérielle utilisées pour établir la confiance dans la plateforme.<br>
+        <strong>Analyse pour la veille :</strong> L’anti-cheat s’appuie aussi sur les protections du système et du matériel. Cela peut imposer des contraintes de configuration aux joueurs. Cette annonce ne signifie pas que Vanguard abandonne son pilote noyau ; le calendrier précis de l’extension reste à suivre.</small>
+      </a>
 
       <a class="go art" data-cat="actu" href="https://www.techspot.com/news/112911-riot-always-anti-cheat-finally-getting-off-switch.html" target="_blank" rel="noopener"><b>Riot’s always-on anti-cheat is finally getting an off switch</b><small><span class="meta">TechSpot · 28 juin 2026 · Presse spécialisée</span><br>Vanguard peut ne plus se lancer au démarrage sur les PC répondant à des exigences de sécurité précises. Environ 35 % des joueurs sont déjà concernés.</small></a>
 
